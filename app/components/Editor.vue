@@ -17,8 +17,6 @@
 </template>
 
 <script lang="js">
-import Vue from 'vue';
-
 // import ckeditor from '@ckeditor/ckeditor5-vue';
 import Acordeon from '@/components/Acordeon.vue';
 
@@ -30,7 +28,7 @@ if (process.browser) {
 } */
 
 
-export default Vue.extend({
+export default {
   name: 'Editor',
   components:{
     Acordeon,
@@ -103,7 +101,7 @@ export default Vue.extend({
       }
     };
   },
-});
+};
 </script>
 
 <style lang="scss" scoped>

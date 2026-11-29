@@ -71,6 +71,15 @@ typings/
 # Nuxt generate
 dist
 
+# Nuxt/Nitro build output (Nuxt 3/4)
+.output
+
+# @nuxt/content local database
+.data
+
+# npm lockfile (project uses bun)
+package-lock.json
+
 # vuepress build output
 .vuepress/dist
 
