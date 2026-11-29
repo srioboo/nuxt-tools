@@ -4,6 +4,22 @@ import tailwindcss from "@tailwindcss/vite"
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  sourcemap: { client: false, server: true },
+  hooks: {
+    // Nuxt assigns its own vite.customLogger after merging config, so this
+    // has to patch the already-assigned logger instead of passing our own.
+    // @tailwindcss/vite's build transform doesn't emit a sourcemap; harmless
+    // since client sourcemaps are disabled above (no .map file is ever written).
+    'vite:extendConfig'(config) {
+      const logger = config.customLogger
+      if (!logger) return
+      const originalWarn = logger.warn.bind(logger)
+      logger.warn = (msg, options) => {
+        if (typeof msg === 'string' && msg.includes("didn't generate a sourcemap for the transformation")) return
+        originalWarn(msg, options)
+      }
+    },
+  },
   modules: [
     '@nuxt/content',
     '@nuxt/eslint',
